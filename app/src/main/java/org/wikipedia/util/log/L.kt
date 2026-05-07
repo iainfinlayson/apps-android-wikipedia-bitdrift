@@ -1,6 +1,7 @@
 package org.wikipedia.util.log
 
 import android.util.Log
+import io.bitdrift.capture.Capture.Logger
 import org.wikipedia.BuildConfig
 import org.wikipedia.WikipediaApp
 import org.wikipedia.util.ReleaseUtil
@@ -10,26 +11,31 @@ object L {
     private val LEVEL_V: LogLevel = object : LogLevel() {
         override fun logLevel(tag: String?, msg: String?, t: Throwable?) {
             Log.v(tag, msg, t)
+            Logger.logTrace { "[$tag] $msg" }
         }
     }
     private val LEVEL_D: LogLevel = object : LogLevel() {
         override fun logLevel(tag: String?, msg: String?, t: Throwable?) {
             Log.d(tag, msg, t)
+            Logger.logDebug { "[$tag] $msg" }
         }
     }
     private val LEVEL_I: LogLevel = object : LogLevel() {
         override fun logLevel(tag: String?, msg: String?, t: Throwable?) {
             Log.i(tag, msg, t)
+            Logger.logInfo { "[$tag] $msg" }
         }
     }
     private val LEVEL_W: LogLevel = object : LogLevel() {
         override fun logLevel(tag: String?, msg: String?, t: Throwable?) {
             Log.w(tag, msg, t)
+            Logger.logWarning { "[$tag] $msg" }
         }
     }
     private val LEVEL_E: LogLevel = object : LogLevel() {
         override fun logLevel(tag: String?, msg: String?, t: Throwable?) {
             Log.e(tag, msg, t)
+            Logger.logError { "[$tag] $msg" }
         }
     }
 

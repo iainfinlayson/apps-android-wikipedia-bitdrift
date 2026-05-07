@@ -16,6 +16,7 @@ import org.wikipedia.util.FeedbackUtil
 import org.wikipedia.util.UriUtil
 import org.wikipedia.util.log.L.d
 import org.wikipedia.util.log.L.logRemoteErrorIfProd
+import io.bitdrift.capture.Capture.Logger
 import java.time.LocalDate
 import java.util.Collections
 import kotlin.math.max
@@ -35,6 +36,7 @@ object AccountUtil {
         }
         setPassword(result.password)
         groups = result.groups
+        Logger.addField("user_name", result.userName ?: "")
     }
 
     val isLoggedIn: Boolean

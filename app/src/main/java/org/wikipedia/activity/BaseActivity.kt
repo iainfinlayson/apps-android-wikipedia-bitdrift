@@ -59,6 +59,9 @@ import org.wikipedia.widgets.readingchallenge.ReadingChallengeWidgetRepository
 import org.wikipedia.yearinreview.YearInReviewActivity
 import org.wikipedia.yearinreview.YearInReviewOnboardingActivity
 import org.wikipedia.yearinreview.YearInReviewViewModel
+import io.bitdrift.capture.Capture.Logger
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 
 abstract class BaseActivity : AppCompatActivity(), ConnectionStateMonitor.Callback {
     interface Callback {
@@ -202,6 +205,7 @@ abstract class BaseActivity : AppCompatActivity(), ConnectionStateMonitor.Callba
 
     override fun onResume() {
         super.onResume()
+        Logger.logScreenView(this::class.java.simpleName)
         WikipediaApp.instance.appSessionEvent.touchSession()
         TestKitchenAdapter.client.onAppResume()
         BreadCrumbLogEvent.logScreenShown(this)

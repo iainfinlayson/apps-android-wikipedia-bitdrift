@@ -4,4 +4,5 @@ plugins {
     alias(libs.plugins.ksp.plugin) apply false
     alias(libs.plugins.gms.plugin) apply false
     alias(libs.plugins.compose.compiler) apply  false
+    alias(libs.plugins.bitdrift.capture.plugin) apply false
 }

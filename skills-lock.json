@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "bd-instrumentation": {
+      "source": "/Users/ifinlayson/code/github.com/bitdriftlabs/bd-skills-private/public",
+      "sourceType": "local",
+      "computedHash": "c9fcea894821748ded11f5de378f6bf244476201698c1cdaa2b3acfb7f65d6e2"
+    }
+  }
+}

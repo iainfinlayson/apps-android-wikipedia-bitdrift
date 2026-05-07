@@ -40,6 +40,12 @@ import org.wikipedia.util.log.L
 import org.wikipedia.views.imageservice.CoilImageServiceLoader
 import org.wikipedia.views.imageservice.ImageService
 import java.util.UUID
+import io.bitdrift.capture.Capture.Logger
+import io.bitdrift.capture.providers.session.SessionStrategy
+import java.util.concurrent.TimeUnit
+import kotlin.time.Duration.Companion.nanoseconds
+
+
 
 class WikipediaApp : Application() {
     init {
@@ -138,6 +144,13 @@ class WikipediaApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        val appStartTime = System.nanoTime()
+
+        Logger.start(
+            apiKey = BuildConfig.BITDRIFT_API_KEY,
+            sessionStrategy = SessionStrategy.Fixed(),
+            context = this,
+        )
 
         WikiSite.setDefaultBaseUrl(Prefs.mediaWikiBaseUrl)
 
@@ -167,7 +180,14 @@ class WikipediaApp : Application() {
 
         EventPlatformClient.setUpStreamConfigs()
 
+        if (AccountUtil.isLoggedIn) {
+            Logger.addField("user_name", AccountUtil.userName)
+        }
+
         ImageService.setImplementation(CoilImageServiceLoader())
+
+        val tti = (System.nanoTime() - appStartTime).nanoseconds
+        Logger.logAppLaunchTTI(tti)
     }
 
     /**

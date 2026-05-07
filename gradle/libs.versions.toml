@@ -1,4 +1,5 @@
 [versions]
+bitdrift = "0.22.16"
 appcompat = "1.7.1"
 balloon = "1.7.6"
 browser = "1.10.0"
@@ -15,7 +16,7 @@ fragmentKtx = "1.8.9"
 glance = "1.1.1"
 googlePayVersion = "20.0.0"
 googleServices = "4.4.4"
-gradle = "9.2.1"
+gradle = "9.1.0"
 hcaptcha = "4.4.0"
 installreferrer = "2.2"
 jsoup = "1.22.2"
@@ -129,6 +130,7 @@ androidx-glance-appwidget = { module = "androidx.glance:glance-appwidget", versi
 androidx-glance-preview = { module = "androidx.glance:glance-preview", version.ref = "glance" }
 androidx-glance-appwidget-preview = { module = "androidx.glance:glance-appwidget-preview", version.ref = "glance" }
 androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics", version.ref = "uiGraphics" }
+bitdrift-capture = { module = "io.bitdrift:capture", version.ref = "bitdrift" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "gradle" }
@@ -136,3 +138,4 @@ gms-plugin = { id = 'com.google.gms.google-services', version.ref = "googleServi
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlinStdlibJdk8" }
 ksp-plugin = { id = 'com.google.devtools.ksp', version.ref = "kspPlugin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlinStdlibJdk8" }
+bitdrift-capture-plugin = { id = "io.bitdrift.capture-plugin", version.ref = "bitdrift" }
